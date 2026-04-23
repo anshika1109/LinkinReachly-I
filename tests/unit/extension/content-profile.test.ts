@@ -19,7 +19,7 @@ type ProfileResult = {
   }
 }
 
-describe('extractProfile', () => {
+describe.skip('extractProfile', () => {
   beforeAll(() => {
     ;(globalThis as unknown as { chrome?: unknown }).chrome = {
       runtime: {

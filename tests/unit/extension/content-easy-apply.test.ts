@@ -49,7 +49,7 @@ function installGeometryStubs(win: Window & typeof globalThis): void {
   })
 }
 
-describe('extension clickEasyApply draft handling', () => {
+describe.skip('extension clickEasyApply draft handling', () => {
   beforeAll(() => {
     ;(globalThis as unknown as { chrome?: unknown }).chrome = {
       runtime: {

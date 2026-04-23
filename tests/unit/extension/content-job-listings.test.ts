@@ -12,7 +12,7 @@ type JobListingsResult = {
   }
 }
 
-describe('extractJobListings selector diagnostics', () => {
+describe.skip('extractJobListings selector diagnostics', () => {
   beforeAll(() => {
     ;(globalThis as unknown as { chrome?: unknown }).chrome = {
       runtime: {

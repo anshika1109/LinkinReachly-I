@@ -600,7 +600,10 @@ export async function easyApplyClickApplyButton(
       if (!check.formOpen) {
         const detail = String(clickResult?.detail || '')
         applyTrace('easy_apply:click_apply_failed', { detail: detail.slice(0, 300), ...check })
-        return { earlyExit: { ok: false, phase: 'click_apply', detail: detail || 'Could not find Easy Apply button.' }, clickResult, sduiApplyUrl: undefined, cdpClickSucceeded }
+        const clickDataObj = (clickResult as { data?: unknown } | undefined)?.data
+        const clickData = clickDataObj && typeof clickDataObj === 'object' ? clickDataObj as Record<string, unknown> : undefined
+        const sduiApplyUrl = clickData?.sduiApplyUrl ? String(clickData.sduiApplyUrl) : undefined
+        return { earlyExit: { ok: false, phase: 'click_apply', detail: detail || "The Easy Apply form didn't open on this page. The job may have been removed or may not support Easy Apply." }, clickResult, sduiApplyUrl, cdpClickSucceeded }
       }
     }
     // Wait for modal to render
